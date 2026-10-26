@@ -25,7 +25,3 @@ Never use real family records, credentials, personal identifiers, deployment det
 - Make sure saving requires approval and source files remain unchanged.
 - Recheck the official ZIP, folder, and file limits.
 - Record what was actually tested. A static check is not a substitute for a real NAS test.
-
-## Tools and disclosure
-
-The current design uses the capabilities listed in UGREEN's bundled Uliya catalog. It does not specify an outside API or third-party runtime. ChatGPT assisted with research and drafting; disclose that assistance and any other tools used in line with the hackathon rules.
