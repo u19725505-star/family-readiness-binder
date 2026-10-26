@@ -28,7 +28,8 @@ The Skill passes actual file paths and results between registered experts, stays
 The Skill and supporting Markdown files are in the project repository. The bundled Uliya Skill Creation Tool v0.7.3 checker, using catalog v2.0.0, returned static-pass with zero errors and zero warnings. This does not prove that it runs on a physical NAS.
 
 ## 9. How will it be tested?
-Use synthetic files to test a folder with mixed evidence, a folder with no relevant matches, conflicting values, and an attempted save. Check source references, uncertainty labels, privacy handling, and the approval step.
+Use five synthetic test scenarios: mixed evidence and missing details, no relevant matches, conflicting dates, a sensitive-data placeholder, and save approval. Compare actual outputs with documented expectations, checking source references, uncertainty labels, privacy handling, and approval before saving. The scenarios are defined; NAS runtime testing remains outstanding.
+
 
 ## 10. What are the limits?
 Results depend on the files the user selects and what the NAS tools can read. The Skill cannot decide legal, medical, financial, benefits, or military-readiness questions. Runtime testing remains outstanding.
