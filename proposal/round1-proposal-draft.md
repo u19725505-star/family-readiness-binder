@@ -1,40 +1,37 @@
-# Family Readiness Binder — Round 1 Proposal Draft
+# Family Readiness Binder — Round 1 Proposal
 
 **UGREEN AI NAS Hackathon 2026**  
-**Status:** Working draft; official-tool validation pending.
+**Status:** Static checker passed; NAS runtime testing remains outstanding.
 
 ## 1. What does your Skill do?
-Family Readiness Binder reviews user-authorized household documents on UGREEN AI NAS and drafts a source-linked readiness checklist that clearly separates evidence, gaps, conflicts, and items needing human verification.
+It reviews documents a user selects on their UGREEN NAS and turns relevant details into a checklist. It shows what the files support, what was not found in the selected folder, and what needs follow-up.
 
-## 2. Who is the target user, and what is their problem?
-Households preparing for moves, disruptions, or family transitions often have important information spread across documents and struggle to see what is available or still needs follow-up.
+## 2. Who is it for, and what problem does it solve?
+It is for households preparing for a move, family transition, or unexpected disruption. Useful information can be spread across many files, making it hard to see what is already documented and what still needs attention.
 
-## 3. What is your solution?
-A privacy-conscious document workflow that inventories a user-selected folder, summarizes only relevant evidence, links findings to source paths, and produces a reviewable checklist without altering originals.
+## 3. What is the solution?
+The Skill reviews a user-approved folder, summarizes relevant information, points to source files when available, and flags missing, unclear, or conflicting evidence. It leaves original files untouched.
 
 ## 4. What is the main user flow?
-The user selects an authorized folder and a general readiness goal; the Skill searches and reads only supported file types, groups findings by status, previews a report, and asks before saving a new file.
+The user chooses a folder and explains what they want to check. The Skill searches that scope, reviews relevant documents, shows a draft checklist, and asks before saving a new report.
 
 ## 5. How is it different?
-Rather than returning an untraceable generic answer, it ties each finding to a source and labels missing-from-scope, unclear, and conflicting evidence separately. It never treats an empty search as proof that a document does not exist.
+It does not offer a generic answer without evidence. Findings are tied to source files where possible, and “not found in this folder” is kept separate from “does not exist.”
 
-## 6. Which UGREEN AI NAS features are used, and when?
-Planned use is limited to supported NAS file discovery/browsing and document-reading or extraction capabilities for gathering evidence, followed by an approved report-save capability if the official tool exposes one. Exact operations must be confirmed from the official package before implementation.
+## 6. Which UGREEN NAS capabilities does it use?
+The bundled capability catalog lists file discovery through `ug-filesystem` and `file-agent`, document review through `ug-document` and `document-agent`, and text saving through `ug-knowledge` and `knowledge-agent`. Saving requires workflow approval.
 
 ## 7. What is the technical approach?
-SKILL.md defines required inputs, scoped workflow, uncertainty labels, confirmation gates, and failure handling. The final workflow will use only documented UGOS CLI capabilities through registered expert agents, with actual returned paths and outputs passed between steps. No external API or third-party runtime is specified; sensitive data is excluded from reports and never sent externally.
+The Skill passes actual file paths and results between registered experts, stays within the user-approved scope, and waits for approval before saving the exact report. It does not specify an external API or third-party runtime.
 
-## 8. What has been built, and what remains?
-A draft SKILL.md, workflow/safety reference, and repository documentation exist. The official Skill Creation Tool has not been run here, so agent names, operation schemas, package validation, and NAS runtime behavior remain unverified. This is an early draft, not a tested installation.
+## 8. What has been built and checked?
+The Skill and supporting Markdown files are in the project repository. The bundled Uliya Skill Creation Tool v0.7.3 checker, using catalog v2.0.0, returned static-pass with zero errors and zero warnings. This does not prove that it runs on a physical NAS.
 
-## 9. How will you test it?
-Core test 1: mixed relevant documents produce correctly sourced findings and clear uncertainty labels. Core test 2: an unrelated folder yields a no-match result without substituting files. Edge case: conflicting information or redacted sensitive identifiers are flagged without guessing or reproducing sensitive data.
+## 9. How will it be tested?
+Use synthetic files to test a folder with mixed evidence, a folder with no relevant matches, conflicting values, and an attempted save. Check source references, uncertainty labels, privacy handling, and the approval step.
 
-## 10. What are the known limits, risks, or dependencies?
-Accuracy depends on readable, user-authorized source files and capabilities available in the official package. The Skill cannot certify legal, medical, benefits, or military readiness. Tool availability and behavior must be validated in the official environment; use synthetic data for testing.
+## 10. What are the limits?
+Results depend on the files the user selects and what the NAS tools can read. The Skill cannot decide legal, medical, financial, benefits, or military-readiness questions. Runtime testing remains outstanding.
 
-## AI and third-party disclosure
-ChatGPT was used to research public hackathon requirements and draft/revise the Skill and proposal. The entrant must review and revise the final materials and accurately disclose all AI tools used and their principal uses. No third-party runtime or external API is specified in this draft.
-
-## Validation caveat
-Confirm every technical statement against the official UGREEN Skill Developer Package and run its validator before submission. Exact registered expert-agent names and CLI operation schemas have not been verified in this draft.
+## Tools and disclosure
+ChatGPT assisted with researching the public requirements and drafting these materials. The entrant should review and revise the submission and disclose tools and their uses as required by the rules.
