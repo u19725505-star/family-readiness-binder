@@ -35,10 +35,11 @@ This repository is the working development record. The Skill and proposal are **
 - [Workflow and safety reference](references/workflow-and-safety.md) — detailed behavior and edge cases.
 - [Official UGREEN Hackathon Starter Kit](https://ai.ugreen.com/pages/hackathon-starter-kit)
 - [Official Hackathon Rules](https://ugreenhackathon.devpost.com/rules)
+- [UGREEN Skill Creation Tool / starter package](https://ai.ugreen.com/pages/hackathon-starter-kit)
 
 ## Round 1 reminder
 
-The official rules specify a ZIP containing `SKILL.md` and optional linked Markdown references, plus a separate proposal PDF with ten substantive answers totaling no more than 500 English words. The ZIP and uncompressed package must each be no larger than 10 MB. A public repository link and demo video are not required for Round 1. The official rules take precedence over conflicting promotional summaries.
+The official rules specify a ZIP containing `SKILL.md` and optional linked Markdown references, plus a separate proposal PDF with ten substantive answers totaling no more than 500 English words. The ZIP and uncompressed package must each be no larger than 10 MB. A public repository link and demo video are not required for Round 1. The official rules take precedence over conflicting promotional summaries. This repository has not yet been validated in the official creation tool; the exact agent names, operation schemas, and runtime behavior remain to be confirmed.
 
 ## AI and third-party disclosure
 
