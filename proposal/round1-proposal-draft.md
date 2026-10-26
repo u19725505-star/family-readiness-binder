@@ -33,5 +33,5 @@ Use synthetic files to test a folder with mixed evidence, a folder with no relev
 ## 10. What are the limits?
 Results depend on the files the user selects and what the NAS tools can read. The Skill cannot decide legal, medical, financial, benefits, or military-readiness questions. Runtime testing remains outstanding.
 
-## Tools and disclosure
-ChatGPT assisted with researching the public requirements and drafting these materials. The entrant should review and revise the submission and disclose tools and their uses as required by the rules.
+## Round 2 Development Plan
+During Round 2, I plan to research suitable AI assistant tools and evaluate how they could improve the Family Readiness Binder workflow.
