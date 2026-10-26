@@ -44,7 +44,3 @@ The Skill and workflow reference have passed the bundled Uliya Skill Creation To
 ## Round 1 checklist
 
 The submission calls for a ZIP containing `SKILL.md` and any linked Markdown references, plus a separate proposal PDF with ten answers and no more than 500 English words. Check the current official rules for the final file-size and packaging requirements before submitting.
-
-## Development note
-
-This repository records the project’s current design and testing status. ChatGPT assisted with research and drafting; the entrant should review and revise the final submission and disclose tools and their uses as required by the hackathon rules. No external API or third-party runtime is specified.
