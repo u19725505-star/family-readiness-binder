@@ -1,46 +1,50 @@
 # Family Readiness Binder
 
-**A privacy-conscious UGREEN AI NAS Skill concept for organizing household-readiness documents.**
+**A practical document-organizing Skill for UGREEN AI NAS.**
 
-Family Readiness Binder helps a household review a user-selected folder of existing documents, build a source-grounded checklist, and identify items that are missing, incomplete, or need human verification. It is intended to reduce the effort of preparing for transitions and unexpected disruptions—not to make legal, financial, medical, military, or benefits decisions.
+Family Readiness Binder helps people prepare for a move, a family transition, or an unexpected disruption by reviewing documents they choose and turning useful information into a clear checklist. It highlights what the files show, what could not be found in the selected folder, and what still needs to be checked. It does not make legal, medical, financial, benefits, or military-readiness decisions.
 
-## Why a NAS?
+## Why use a NAS?
 
-The source documents already live in a household's own storage. The intended workflow uses only user-authorized files and supported UGOS file/document capabilities, and produces a reviewable summary instead of silently changing source material or sending it to an outside service.
+Household documents may already be stored together on a NAS. This project is designed to work within a folder the user chooses, use supported UGOS capabilities, and leave the original files alone. It does not send document contents to an outside service.
 
-## Intended workflow
+## How it should work
 
-1. The user selects or clearly identifies a folder they are authorized to use.
-2. The Skill searches only that scope for relevant documents.
-3. It extracts only information needed for a user-approved readiness checklist and links each finding to its source file.
-4. It separates **found**, **not found**, **unclear**, and **needs human verification**; absence from the selected folder is never treated as proof that something does not exist.
-5. It previews the report and asks before saving a new report or changing any files.
-6. It leaves original files untouched.
+1. The user chooses a folder and explains what they want to check.
+2. The Skill searches only that folder for relevant documents.
+3. It reviews the documents that the available tools can read and links findings to source files when that information is returned.
+4. It labels findings as **supported by the files**, **not found in this folder**, **unclear or conflicting**, or **needs human verification**.
+5. It shows the proposed report and waits for approval before saving a new file.
+6. It never changes the original documents.
 
 ## Safety boundaries
 
-- Do not ask for passwords, account credentials, Social Security numbers, bank details, medical records, deployment dates, unit locations, or other highly sensitive information.
-- Do not infer eligibility, certify readiness, give legal or medical determinations, or contact agencies.
-- Do not move, rename, delete, overwrite, share, or transmit files without explicit confirmation.
-- If no relevant files are found, say so and stop rather than substituting unrelated files.
-- Do not claim NAS runtime validation until tested in the official finalist environment.
+- Do not request passwords, Social Security numbers, bank details, full medical records, deployment dates, unit locations, or other sensitive details.
+- Do not decide eligibility or claim that a household is officially ready or compliant.
+- Do not delete, move, rename, overwrite, share, or send files elsewhere.
+- If the selected folder has no relevant documents, say so instead of using unrelated files.
+- Use synthetic or redacted files for demonstrations.
 
 ## Project status
 
-This repository is the working development record. The Skill and proposal are **AI-assisted working drafts**, not validated submission artifacts. The entrant must personally review, revise, and understand all materials, use the official UGOS Skill Creation Tool to validate the Skill, and disclose AI tools and their uses as required by the rules. Confirm exact supported operations against the current Starter Kit before packaging.
+The Skill and workflow reference have passed the bundled Uliya Skill Creation Tool v0.7.3 static checker against capability catalog v2.0.0, with zero errors and zero warnings. This checks the package's structure and rules; it does **not** prove that the Skill has run successfully on a physical UGREEN NAS. Runtime testing remains to be done in the official environment.
 
-## Files
+## Project files
 
-- [SKILL.md](SKILL.md) — Skill entry point draft.
-- [Workflow and safety reference](references/workflow-and-safety.md) — detailed behavior and edge cases.
-- [Official UGREEN Hackathon Starter Kit](https://ai.ugreen.com/pages/hackathon-starter-kit)
-- [Official Hackathon Rules](https://ugreenhackathon.devpost.com/rules)
-- [UGREEN Skill Creation Tool / starter package](https://ai.ugreen.com/pages/hackathon-starter-kit)
+- [SKILL.md](SKILL.md) — the Skill instructions.
+- [Workflow guidance](references/workflow-guidance.md) — how the workflow should handle evidence, privacy, and testing.
+- [Workflow and safety reference](references/workflow-and-safety.md) — test cases and submission checks.
+- [Round 1 proposal draft](proposal/round1-proposal-draft.md) — ten proposal responses.
 
-## Round 1 reminder
+## Official resources
 
-The official rules specify a ZIP containing `SKILL.md` and optional linked Markdown references, plus a separate proposal PDF with ten substantive answers totaling no more than 500 English words. The ZIP and uncompressed package must each be no larger than 10 MB. A public repository link and demo video are not required for Round 1. The official rules take precedence over conflicting promotional summaries. This repository has not yet been validated in the official creation tool; the exact agent names, operation schemas, and runtime behavior remain to be confirmed.
+- [UGREEN Hackathon Starter Kit](https://ai.ugreen.com/pages/hackathon-starter-kit)
+- [Hackathon Rules](https://ugreenhackathon.devpost.com/rules)
 
-## AI and third-party disclosure
+## Round 1 checklist
 
-AI assistance was used during drafting and research. Before submission, document the tools used and their principal uses accurately, verify the applicable rules, and make the final design and revisions your own. No external model/API integration is currently specified. Do not add one without documenting its source, license/terms, and data flow.
+The submission calls for a ZIP containing `SKILL.md` and any linked Markdown references, plus a separate proposal PDF with ten answers and no more than 500 English words. Check the current official rules for the final file-size and packaging requirements before submitting.
+
+## Development note
+
+This repository records the project’s current design and testing status. ChatGPT assisted with research and drafting; the entrant should review and revise the final submission and disclose tools and their uses as required by the hackathon rules. No external API or third-party runtime is specified.
