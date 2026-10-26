@@ -40,20 +40,21 @@ Do not use scripts, executables, general-purpose runtimes, shell commands, direc
 
 ## Workflow
 
-1. **Confirm scope.** Identify the exact folder or files and the general checklist goal. Treat the user's authorization as limited to that scope.
-2. **Find candidate documents.** Use the supported file-search/browse capability. Retain the actual paths or identifiers returned by the tool. Do not broaden the search silently.
-3. **Read relevant sources.** Use supported document-reading or extraction capabilities on the returned files. Use the actual output from each preceding step; do not guess file names or substitute unrelated documents.
-4. **Extract cautiously.** Record only facts relevant to the requested checklist. For each finding, include its source file and a brief explanation. Distinguish a statement found in a document from an independently verified fact.
-5. **Reconcile.** Group results into:
+1. **Discover and confirm capabilities.** Use only the official tool's documented discovery mechanism. If its available agents and operations have not been inspected, do not proceed as if runtime capabilities were confirmed.
+2. **Confirm scope.** Identify the exact folder or files and the general checklist goal. Treat the user's authorization as limited to that scope.
+3. **Find candidate documents.** Use the supported file-search/browse capability. Retain the actual paths or identifiers returned by the tool. Do not broaden the search silently.
+4. **Read relevant sources.** Use supported document-reading or extraction capabilities on the returned files. Use the actual output from each preceding step; do not guess file names or substitute unrelated documents.
+5. **Extract cautiously.** Record only facts relevant to the requested checklist. For each finding, include its source file and a brief explanation. Distinguish a statement found in a document from an independently verified fact.
+6. **Reconcile.** Group results into:
    - **Found in selected files**
    - **Not found in selected scope**
    - **Unclear or conflicting**
    - **Needs human verification**
    
    “Not found in selected scope” never means the item does not exist. If sources conflict, show the conflict and both source references; do not silently choose one.
-6. **Prepare a draft report.** Include the scope searched, date of review if reliably available, findings, source paths, uncertainties, and suggested next steps. Keep recommendations general and grounded in the files. Do not claim that the household is legally eligible, fully prepared, or officially compliant.
-7. **Ask before saving.** Show the report preview and ask for confirmation before creating a new file. Confirm the destination. Never overwrite an existing file. If the destination already exists or the save operation is unsupported, stop and ask the user how to proceed.
-8. **Verify the result.** If a save is confirmed and supported, report the exact returned destination and whether the operation succeeded. If it fails, describe the failure without claiming a report was saved.
+7. **Prepare a draft report.** Include the scope searched, date of review if reliably available, findings, source paths, uncertainties, and suggested next steps. Keep recommendations general and grounded in the files. Do not claim that the household is legally eligible, fully prepared, or officially compliant.
+8. **Ask before saving.** Show the report preview and ask for confirmation before creating a new file. Confirm the destination. Never overwrite an existing file. If the destination already exists or the save operation is unsupported, stop and ask the user how to proceed.
+9. **Verify the result.** If a save is confirmed and supported, report the exact returned destination and whether the operation succeeded. If it fails, describe the failure without claiming a report was saved.
 
 ## Output format
 
