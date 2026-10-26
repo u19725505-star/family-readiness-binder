@@ -25,13 +25,18 @@ If the folder or goal is unclear, ask one concise clarification before searching
 
 ## Supported capability boundaries
 
-Use only capabilities exposed by the official UGOS Skill Creation Tool and supported through registered expert agents:
+Use only capabilities exposed by the official UGOS Skill Creation Tool through registered expert agents. The exact agent names and operation syntax must be taken from the installed official package; this draft deliberately does not invent names or CLI commands.
 
-- file search and browsing within the user-authorized scope;
-- document reading, extraction, question answering, or reconciliation where supported;
-- saving a new text report only after the user confirms its destination and content.
+Planned agent orchestration, subject to confirmation in the official tool:
 
-Do not invent CLI command names, agent names, file paths, or capabilities. If the installed tool does not expose an operation required for a step, explain the limitation and stop that step. Do not use scripts, executables, general-purpose runtimes, shell commands, direct unauthorized NAS access, undisclosed downloads, or external services.
+1. A registered file-search/browse expert agent locates candidate files only inside the user-authorized folder. Pass its returned file paths/identifiers directly to the next step.
+2. A registered document expert agent reads supported candidate documents and extracts relevant checklist evidence. Use only its actual outputs; preserve source paths and distinguish document statements from verified facts.
+3. The Skill synthesizes a checklist from those returned findings, labels uncertainty, and prepares a report preview.
+4. Only after the user confirms the preview and destination, use a supported text-saving capability to create a new report. Never overwrite an existing file.
+
+This orchestration is a design proposal, not proof that those exact agent roles or operations exist in the current tool package. During official-tool validation, replace this description with the actual registered agents and supported operations, or remove any step the tool does not support. If a required operation is unavailable, explain the limitation and stop that step.
+
+Do not use scripts, executables, general-purpose runtimes, shell commands, direct unauthorized NAS access, undisclosed downloads, or external services.
 
 ## Workflow
 
@@ -78,6 +83,12 @@ Use these sections:
 - **Permission denied or scope unclear:** Stop and ask the user to clarify or authorize access.
 - **Save capability unavailable:** Provide the report in the response and explain that saving was not supported.
 - **Any unsupported operation:** Do not improvise commands or use an alternative execution path. Explain the limitation and stop.
+
+## References and disclosures
+
+- See [workflow and safety reference](references/workflow-and-safety.md) for test cases, validation steps, and project boundaries.
+- Third-party runtime components and external APIs: none are intentionally specified in this draft. UGREEN's official UGOS Skill Creation Tool and its registered agents are required platform tooling, not bundled third-party code.
+- AI assistance disclosure: ChatGPT was used to help research the public hackathon requirements and draft/revise this Skill and its supporting documentation. The entrant must review and revise the final materials and ensure this disclosure accurately reflects all tools used.
 
 ## Completion criteria
 
