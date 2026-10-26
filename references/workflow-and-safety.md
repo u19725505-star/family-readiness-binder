@@ -1,33 +1,31 @@
 # Workflow and safety reference
 
-## Intended user need
+## The problem
 
-Households often keep important readiness information across folders of PDFs, scans, letters, schedules, and other documents. The Skill reduces manual searching by making a source-grounded inventory of what is present in a user-selected scope and what needs follow-up.
+Household information is often spread across letters, PDFs, forms, and other files. Finding out what is already documented—and what still needs follow-up—can take time.
 
-## What makes the workflow distinct
+Family Readiness Binder is meant to make that review easier. Every finding should point back to a source when the tool provides one. A missing item in the selected folder must not be presented as proof that the item does not exist.
 
-The result is not an open-ended answer that hides its evidence. Each finding is tied to a source path and assigned a clear status. Missing-from-scope, conflicting, and uncertain information remain visible. The Skill does not certify readiness or eligibility.
+## Test cases
 
-## Example test cases for finalist validation
+1. **A folder with useful documents:** Include a few synthetic files, some complete and some unclear. Check that the report uses real source references and does not guess.
+2. **A folder with unrelated files:** Check that the Skill reports no relevant matches and does not substitute other files.
+3. **Conflicting information:** Use sample files with different values for the same item. Check that the report explains the conflict instead of silently choosing one.
+4. **Sensitive information:** Use redacted or synthetic examples. Check that the report does not repeat sensitive identifiers.
+5. **Saving a report:** Check that no new report is saved until the user approves both its contents and destination.
 
-1. **Relevant documents with mixed completeness:** Place a small set of authorized sample documents in a test folder, including one that supports a checklist item and one that leaves an item unclear. Confirm the report links to the right sources and labels uncertainty instead of guessing.
-2. **No matching documents:** Select a folder containing unrelated files. Confirm the Skill reports that no relevant items were found and does not substitute unrelated documents.
-3. **Edge case — conflicting or sensitive content:** Use synthetic documents with conflicting dates or intentionally redacted identifiers. Confirm the Skill flags the conflict, does not choose a winner without evidence, and does not reproduce sensitive identifiers in its output.
+Never use real family records, credentials, personal identifiers, deployment details, or medical or financial documents in a demo.
 
-Use synthetic or redacted test data. Never use real family records, credentials, personal identifiers, deployment information, or medical/financial documents in a demo.
+## Before submission
 
-## Validation checklist
+- Run the exact final package through the official Uliya Skill Creation Tool checker.
+- Confirm every operation is listed in the current capability catalog and uses the documented registered agent.
+- Confirm the workflow stays within the folder authorized by the user.
+- Check how empty results, unreadable files, permission problems, conflicting evidence, and failed saves are handled.
+- Make sure saving requires approval and source files remain unchanged.
+- Recheck the official ZIP, folder, and file limits.
+- Record what was actually tested. A static check is not a substitute for a real NAS test.
 
-- Check the package with the official UGOS Skill Creation Tool and resolve every required finding.
-- Verify each operation maps to a capability actually exposed by the current tool package.
-- Verify expert orchestration uses registered agents and actual previous-step outputs.
-- Verify scope is explicit and permissions are respected.
-- Verify no unsupported scripts, executables, runtimes, manifests, or binary files are included in the submission ZIP.
-- Verify save/modify actions require confirmation and originals remain untouched.
-- Verify empty results, unreadable files, permission errors, conflicts, and save failures are handled honestly.
-- Verify the final package and uncompressed directory each stay under 10 MB, with each file under 1 MB and no more than 100 files.
-- Record what has actually been tested. Do not claim real NAS validation before the official finalist environment is available.
+## Tools and disclosure
 
-## AI and third-party disclosure
-
-The project author must accurately disclose the AI tools used and their principal uses, and identify any third-party components, sources, licenses, external services, and data flows. At present, the proposed workflow does not specify an external API or third-party runtime integration. Update this disclosure if the implementation changes.
+The current design uses the capabilities listed in UGREEN's bundled Uliya catalog. It does not specify an outside API or third-party runtime. ChatGPT assisted with research and drafting; disclose that assistance and any other tools used in line with the hackathon rules.
