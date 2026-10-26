@@ -1,46 +1,107 @@
+<div align="center">
+
 # Family Readiness Binder
 
-**A practical document-organizing Skill for UGREEN AI NAS.**
+### Turn scattered household documents into a clearer next step.
 
-Family Readiness Binder helps people prepare for a move, a family transition, or an unexpected disruption by reviewing documents they choose and turning useful information into a clear checklist. It highlights what the files show, what could not be found in the selected folder, and what still needs to be checked. It does not make legal, medical, financial, benefits, or military-readiness decisions.
+**A privacy-conscious document-organizing Skill for UGREEN AI NAS**
 
-## Why use a NAS?
+A practical workflow for reviewing a user-selected folder, connecting checklist items to available source evidence, and making uncertainty visible—without changing original files or pretending to make official decisions.
 
-Household documents may already be stored together on a NAS. This project is designed to work within a folder the user chooses, use supported UGOS capabilities, and leave the original files alone. It does not send document contents to an outside service.
+**Private by design · Evidence-led · Human-reviewed · Non-destructive**
 
-## How it should work
+</div>
 
-1. The user chooses a folder and explains what they want to check.
-2. The Skill searches only that folder for relevant documents.
-3. It reviews the documents that the available tools can read and links findings to source files when that information is returned.
-4. It labels findings as **supported by the files**, **not found in this folder**, **unclear or conflicting**, or **needs human verification**.
-5. It shows the proposed report and waits for approval before saving a new file.
-6. It never changes the original documents.
+---
 
-## Safety boundaries
+## The idea
 
-- Do not request passwords, Social Security numbers, bank details, full medical records, deployment dates, unit locations, or other sensitive details.
-- Do not decide eligibility or claim that a household is officially ready or compliant.
-- Do not delete, move, rename, overwrite, share, or send files elsewhere.
-- If the selected folder has no relevant documents, say so instead of using unrelated files.
-- Use synthetic or redacted files for demonstrations.
+When a household is preparing for a move, a family transition, or an unexpected disruption, useful information can be spread across letters, forms, plans, and other records. Family Readiness Binder is designed to help turn those selected documents into an organized, reviewable checklist.
+
+The goal is not to make another decision on someone's behalf. It is to help people see **what the reviewed files support, what was not found in the chosen folder, and what still needs a human check.**
+
+## At a glance
+
+| | |
+|---|---|
+| **Built for** | UGREEN AI NAS / Uliya Skill workflow |
+| **Primary task** | Review user-selected documents and prepare a readiness checklist |
+| **Evidence standard** | Findings are grounded in available document content; source references are included when returned by the tools |
+| **File handling** | Original documents are not edited |
+| **Report saving** | Show the proposed report and ask for approval before saving |
+| **External transmission** | The intended workflow does not send document contents to an outside service |
+| **Current validation** | Static package checks passed; physical NAS runtime testing is still outstanding |
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["1 · Choose a folder and goal"] --> B["2 · Find relevant documents"]
+    B --> C["3 · Review readable content"]
+    C --> D["4 · Build an evidence-linked checklist"]
+    D --> E["5 · Flag gaps, ambiguity, and conflicts"]
+    E --> F["6 · Show the draft report"]
+    F --> G{"User approves saving?"}
+    G -- "Yes" --> H["Save a new report"]
+    G -- "No" --> I["Leave report unsaved"]
+    H --> J["Original files remain unchanged"]
+    I --> J
+```
+
+### Every finding gets a clear status
+
+- **Supported by reviewed files** — the available content provides evidence for the item.
+- **Not found in this folder** — the reviewed scope did not surface the information; this does not prove the information does not exist elsewhere.
+- **Unclear or conflicting** — the available evidence is incomplete, ambiguous, or inconsistent.
+- **Needs human verification** — a person should confirm the detail with the relevant source or provider.
+
+## Built around trust, not overclaiming
+
+Family Readiness Binder is a navigation and organization aid—not an eligibility engine, compliance certificate, or substitute for professional advice.
+
+- **Scope stays explicit.** Review only the folder the user selected; do not quietly expand to unrelated files.
+- **Evidence stays traceable.** Connect findings to source files when the available tools return those references.
+- **Uncertainty stays visible.** Missing evidence is not presented as proof that something does not exist.
+- **The user stays in control.** Ask before saving a report.
+- **Originals stay intact.** Do not delete, move, rename, overwrite, share, or send documents elsewhere.
+
+### Sensitive information
+
+Do not enter passwords, Social Security numbers, bank details, full medical records, deployment dates, unit locations, or other sensitive details into prompts or demonstration materials. Use synthetic or redacted documents when testing or presenting the project.
 
 ## Project status
 
-The Skill and workflow reference have passed the bundled Uliya Skill Creation Tool v0.7.3 static checker against capability catalog v2.0.0, with zero errors and zero warnings. This checks the package's structure and rules; it does **not** prove that the Skill has run successfully on a physical UGREEN NAS. Runtime testing remains to be done in the official environment.
+<details>
+<summary><strong>Validation details</strong></summary>
 
-## Project files
+The Skill and workflow reference passed the bundled Uliya Skill Creation Tool **v0.7.3** static checker against capability catalog **v2.0.0**, with **zero errors and zero warnings**.
 
-- [SKILL.md](SKILL.md) — the Skill instructions.
-- [Workflow guidance](references/workflow-guidance.md) — how the workflow should handle evidence, privacy, and testing.
-- [Workflow and safety reference](references/workflow-and-safety.md) — test cases and submission checks.
-- [Round 1 proposal draft](proposal/round1-proposal-draft.md) — ten proposal responses.
+This confirms the package passed that static check. It does **not** establish that the workflow has run successfully on a physical UGREEN NAS. Runtime testing in the official environment remains outstanding.
+
+</details>
+
+## Explore the project
+
+| File | What you'll find |
+|---|---|
+| [SKILL.md](SKILL.md) | The Skill's workflow instructions and boundaries |
+| [Workflow guidance](references/workflow-guidance.md) | Evidence handling, privacy guidance, and testing approach |
+| [Workflow and safety reference](references/workflow-and-safety.md) | Safety checks, test cases, and submission checks |
+| [Round 1 proposal draft](proposal/round1-proposal-draft.md) | Draft responses to the ten Round 1 proposal questions |
 
 ## Official resources
 
 - [UGREEN Hackathon Starter Kit](https://ai.ugreen.com/pages/hackathon-starter-kit)
-- [Hackathon Rules](https://ugreenhackathon.devpost.com/rules)
+- [Official Hackathon Rules](https://ugreenhackathon.devpost.com/rules)
 
-## Round 1 checklist
+## Round 1 submission reminder
 
-The submission calls for a ZIP containing `SKILL.md` and any linked Markdown references, plus a separate proposal PDF with ten answers and no more than 500 English words. Check the current official rules for the final file-size and packaging requirements before submitting.
+Prepare the Skill ZIP with **SKILL.md** and its directly linked Markdown references, plus a separate proposal PDF containing ten answers within the official **500-word total limit**. Recheck the current rules for packaging and file-size requirements before submitting.
+
+---
+
+<div align="center">
+
+**Organize the evidence. Make the gaps visible. Keep the person in control.**
+
+</div>
